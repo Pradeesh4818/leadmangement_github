@@ -1,0 +1,549 @@
+/* ===================================================================
+   WELCOME CRM — ENTERPRISE REUSABLE DESIGN SYSTEM (CSS VARIABLES)
+   =================================================================== */
+
+:root {
+  --crm-rail-width: 64px;
+  --crm-drawer-width: 220px;
+  --crm-topbar-height: 56px;
+  --crm-utility-dock-height: 38px;
+  --crm-transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  --crm-transition-smooth: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--crm-text-primary);
+  background-color: var(--crm-bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===================================================================
+   APP SHELL WRAPPER & BACKGROUND IMAGE ENGINE
+   =================================================================== */
+
+.crm-app-shell {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--crm-bg);
+}
+
+/* Wallpaper layer */
+.crm-custom-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity var(--crm-transition-smooth), filter var(--crm-transition-smooth);
+}
+
+/* Tint overlay above background */
+.crm-custom-background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--crm-bg);
+  transition: opacity var(--crm-transition-smooth);
+}
+
+/* Active UI above background */
+.crm-layout-container {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* ===================================================================
+   ZOHO-INSPIRED SLIM RAIL NAVIGATION
+   =================================================================== */
+
+.crm-zoho-rail {
+  width: var(--crm-rail-width);
+  height: 100vh;
+  background: var(--crm-rail-bg);
+  border-right: 1px solid var(--crm-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 16px 0;
+  flex-shrink: 0;
+  transition: width var(--crm-transition-fast), background var(--crm-transition-smooth);
+}
+
+.glass-active .crm-zoho-rail {
+  backdrop-filter: blur(var(--crm-glass-blur));
+  -webkit-backdrop-filter: blur(var(--crm-glass-blur));
+}
+
+.crm-rail-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--crm-radius);
+  background: linear-gradient(135deg, var(--crm-brand) 0%, #a855f7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+  transition: transform var(--crm-transition-fast);
+}
+
+.crm-rail-logo:hover {
+  transform: scale(1.05);
+}
+
+.crm-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.crm-rail-item {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--crm-radius) + 2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--crm-text-secondary);
+  cursor: pointer;
+  transition: all var(--crm-transition-fast);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.crm-rail-item:hover {
+  color: var(--crm-text-primary);
+  background: var(--crm-surface-subtle);
+}
+
+.crm-rail-item.active {
+  color: #ffffff;
+  background: var(--crm-brand);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.crm-rail-item-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 22px;
+  border-radius: 0 4px 4px 0;
+  background: var(--crm-brand);
+}
+
+.crm-rail-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--crm-border-subtle);
+}
+
+/* ===================================================================
+   ZOHO-INSPIRED EXPANDABLE SUB-DRAWER
+   =================================================================== */
+
+.crm-zoho-subdrawer {
+  width: var(--crm-drawer-width);
+  height: 100vh;
+  background: var(--crm-drawer-bg);
+  border-right: 1px solid var(--crm-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width var(--crm-transition-smooth), opacity var(--crm-transition-fast);
+  overflow: hidden;
+}
+
+.glass-active .crm-zoho-subdrawer {
+  backdrop-filter: blur(var(--crm-glass-blur));
+  -webkit-backdrop-filter: blur(var(--crm-glass-blur));
+}
+
+.crm-subdrawer-header {
+  height: var(--crm-topbar-height);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--crm-border-subtle);
+}
+
+.crm-subdrawer-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--crm-text-muted);
+}
+
+.crm-subdrawer-content {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.crm-subdrawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--crm-radius);
+  color: var(--crm-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--crm-transition-fast);
+  border: 1px solid transparent;
+}
+
+.crm-subdrawer-link:hover {
+  color: var(--crm-text-primary);
+  background: var(--crm-surface-subtle);
+}
+
+.crm-subdrawer-link.active {
+  color: var(--crm-brand);
+  background: var(--crm-surface-subtle);
+  border-color: var(--crm-border);
+  font-weight: 600;
+}
+
+.crm-subdrawer-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--crm-surface-subtle);
+  color: var(--crm-text-muted);
+}
+
+.crm-subdrawer-link.active .crm-subdrawer-badge {
+  background: var(--crm-brand);
+  color: #ffffff;
+}
+
+/* ===================================================================
+   TOP APPLICATION BAR
+   =================================================================== */
+
+.crm-topbar {
+  height: var(--crm-topbar-height);
+  background: var(--crm-topbar-bg);
+  border-bottom: 1px solid var(--crm-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  transition: background var(--crm-transition-smooth);
+}
+
+.glass-active .crm-topbar {
+  backdrop-filter: blur(var(--crm-glass-blur));
+  -webkit-backdrop-filter: blur(var(--crm-glass-blur));
+}
+
+.crm-topbar-search {
+  max-width: 440px;
+  width: 100%;
+}
+
+.crm-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 14px;
+  background: var(--crm-surface-subtle);
+  border: 1px solid var(--crm-border);
+  border-radius: calc(var(--crm-radius) + 4px);
+  color: var(--crm-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--crm-transition-fast);
+}
+
+.crm-search-pill:hover {
+  border-color: var(--crm-brand);
+  color: var(--crm-text-secondary);
+  background: var(--crm-surface);
+}
+
+.crm-kbd-shortcut {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  color: var(--crm-text-muted);
+}
+
+/* ===================================================================
+   MAIN WORKSPACE AREA
+   =================================================================== */
+
+.crm-main-viewport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.crm-workspace-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 24px calc(var(--crm-utility-dock-height) + 24px) 24px;
+}
+
+/* ===================================================================
+   SALESFORCE-INSPIRED STAGE PATH (LIFECYCLE CHEVRONS)
+   =================================================================== */
+
+.crm-stage-path-container {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.crm-stage-chevron {
+  position: relative;
+  flex: 1;
+  min-width: 140px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  background: var(--crm-surface-elevated);
+  color: var(--crm-text-secondary);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-radius);
+  transition: all var(--crm-transition-fast);
+}
+
+.glass-active .crm-stage-chevron {
+  backdrop-filter: blur(var(--crm-glass-blur));
+}
+
+.crm-stage-chevron:hover {
+  background: var(--crm-surface-subtle);
+  color: var(--crm-text-primary);
+}
+
+.crm-stage-chevron.completed {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+.crm-stage-chevron.current {
+  background: var(--crm-brand);
+  color: #ffffff;
+  border-color: var(--crm-brand);
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+}
+
+/* ===================================================================
+   SALESFORCE-INSPIRED BOTTOM UTILITY DOCK
+   =================================================================== */
+
+.crm-utility-dock {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--crm-rail-width) + (var(--crm-subdrawer-open) * var(--crm-drawer-width)));
+  right: 0;
+  z-index: 100;
+  transition: all var(--crm-transition-smooth);
+}
+
+.crm-utility-bar {
+  height: var(--crm-utility-dock-height);
+  background: var(--crm-surface-elevated);
+  border-top: 1px solid var(--crm-border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 8px;
+}
+
+.glass-active .crm-utility-bar {
+  backdrop-filter: blur(var(--crm-glass-blur));
+}
+
+.crm-utility-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--crm-radius);
+  color: var(--crm-text-secondary);
+  background: var(--crm-surface-subtle);
+  border: 1px solid var(--crm-border-subtle);
+  cursor: pointer;
+  transition: all var(--crm-transition-fast);
+}
+
+.crm-utility-btn:hover, .crm-utility-btn.active {
+  color: var(--crm-brand);
+  border-color: var(--crm-brand);
+  background: var(--crm-surface);
+}
+
+.crm-utility-panel {
+  height: 260px;
+  background: var(--crm-surface-elevated);
+  border-top: 1px solid var(--crm-border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.glass-active .crm-utility-panel {
+  backdrop-filter: blur(calc(var(--crm-glass-blur) + 4px));
+}
+
+/* ===================================================================
+   GLASSMORPHISM ENHANCEMENTS
+   =================================================================== */
+
+.crm-glass-card {
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  border-radius: calc(var(--crm-radius) + 2px);
+  box-shadow: var(--crm-shadow);
+  transition: transform var(--crm-transition-fast), box-shadow var(--crm-transition-fast);
+}
+
+.glass-active .crm-glass-card {
+  backdrop-filter: blur(var(--crm-glass-blur));
+  -webkit-backdrop-filter: blur(var(--crm-glass-blur));
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--crm-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crm-text-muted);
+}
+
+/* ===================================================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile Viewports)
+   =================================================================== */
+
+@media (max-width: 1024px) {
+  .crm-zoho-subdrawer {
+    width: 190px;
+  }
+
+  .crm-topbar-search {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .crm-zoho-rail {
+    width: 52px;
+    padding: 8px 0 36px 0;
+    overflow-y: auto;
+  }
+
+  .crm-zoho-subdrawer {
+    display: none;
+  }
+
+  .crm-topbar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .crm-topbar-search,
+  .crm-topbar-subview,
+  .crm-create-label,
+  .crm-user-name,
+  .crm-topbar-density-btn,
+  .crm-topbar-theme-btn {
+    display: none !important;
+  }
+
+  .crm-topbar-left {
+    max-width: 130px;
+  }
+
+  .crm-workspace-scrollable {
+    padding: 8px;
+  }
+}
